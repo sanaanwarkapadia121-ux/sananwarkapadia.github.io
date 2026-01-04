@@ -25,17 +25,16 @@
     position: relative;
     width: 300px;
     height: 300px;
-    border-radius: 50%;
-    border: 8px solid #fff;
-    box-shadow: 0 0 20px rgba(255,0,102,0.6);
-    overflow: hidden;
   }
 
   .wheel {
     width: 100%;
     height: 100%;
     border-radius: 50%;
-    position: absolute;
+    border: 8px solid #fff;
+    box-shadow: 0 0 20px rgba(255,0,102,0.6);
+    overflow: hidden;
+    position: relative;
     transform: rotate(0deg);
     transition: transform 5s cubic-bezier(0.33, 1, 0.68, 1);
   }
@@ -47,16 +46,24 @@
     top: 50%;
     left: 50%;
     transform-origin: 0% 0%;
-    background: #ff66b3;
-    color: white;
-    font-weight: bold;
     display: flex;
     justify-content: flex-start;
     align-items: flex-start;
     padding: 10px;
     box-sizing: border-box;
+    font-weight: bold;
+    color: white;
   }
 
+  /* Segment colors and rotations */
+  .seg0 { background: #ff9999; transform: rotate(0deg); }
+  .seg10 { background: #ff66b3; transform: rotate(60deg); }
+  .seg50 { background: #ff3399; transform: rotate(120deg); }
+  .seg75 { background: #ff0066; transform: rotate(180deg); }
+  .seg100 { background: #cc0066; transform: rotate(240deg); }
+  .segInfinity { background: #99004d; transform: rotate(300deg); }
+
+  /* Arrow */
   .pointer {
     width: 0; 
     height: 0; 
@@ -68,6 +75,7 @@
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
+    filter: drop-shadow(0 0 5px #ff66b3);
   }
 
   button {
@@ -85,6 +93,12 @@
   button:hover {
     background: #ff0066;
   }
+
+  /* Text rotation for segments */
+  .segment span {
+    transform: rotate(-30deg);
+    display: block;
+  }
 </style>
 </head>
 <body>
@@ -92,13 +106,12 @@
 <div class="wheel-container">
   <div class="pointer"></div>
   <div class="wheel" id="wheel">
-    <!-- We'll create 6 segments -->
-    <div class="segment" style="transform: rotate(0deg)">A lot</div>
-    <div class="segment" style="transform: rotate(60deg)">Very much</div>
-    <div class="segment" style="transform: rotate(120deg)">Endlessly</div>
-    <div class="segment" style="transform: rotate(180deg)">Madly</div>
-    <div class="segment" style="transform: rotate(240deg)">Infinitely</div>
-    <div class="segment" style="transform: rotate(300deg)">Forever</div>
+    <div class="segment seg0"><span>0%</span></div>
+    <div class="segment seg10"><span>10%</span></div>
+    <div class="segment seg50"><span>50%</span></div>
+    <div class="segment seg75"><span>75%</span></div>
+    <div class="segment seg100"><span>100%</span></div>
+    <div class="segment segInfinity"><span>∞</span></div>
   </div>
 </div>
 
@@ -108,14 +121,14 @@
 function spinWheel() {
     const wheel = document.getElementById('wheel');
 
-    // Random spin angle but always land on infinity (we choose 240deg segment)
-    let spins = Math.floor(Math.random() * 5) + 5; // spins between 5 and 9 times
-    let finalAngle = 360 * spins + 240; // always land on 240deg segment
+    // Random spins but always land on Infinity (300deg segment)
+    let spins = Math.floor(Math.random() * 5) + 5; // 5-9 full spins
+    let finalAngle = 360 * spins + 300; // Infinity segment at 300deg
     
     wheel.style.transition = 'transform 5s cubic-bezier(0.33, 1, 0.68, 1)';
     wheel.style.transform = `rotate(${finalAngle}deg)`;
 
-    // After animation ends, show the sweet message
+    // Show message after spinning
     wheel.addEventListener('transitionend', function handler() {
         alert("I love you more! 💖✨");
         wheel.removeEventListener('transitionend', handler);
